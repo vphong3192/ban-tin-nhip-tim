@@ -69,6 +69,11 @@
   /* ---------- giao diện Sáng / Tối, cỡ chữ & menu ---------- */
   function getStore(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
   function setStore(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  function markIssueRead(id) {
+    if (!id) return;
+    var prev = getStore("btnt_last_read_id") || "";
+    if (String(id) > prev) setStore("btnt_last_read_id", String(id));
+  }
 
   function applyTheme(t, persist) {
     curTheme = t === "dark" ? "dark" : "light";
@@ -202,6 +207,7 @@
 
   function renderIssue(d, focus) {
     currentIssueId = d.meta.id;
+    markIssueRead(d.meta.id);
     renderFilterBanner();
     var i = issues.findIndex(function (x) { return x.id === d.meta.id; });
     var newer = issues[i - 1], older = issues[i + 1];
